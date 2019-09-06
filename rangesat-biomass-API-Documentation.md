@@ -128,6 +128,65 @@ Provides data for a particular location.
 
 ## geojson
 
+### `geojson/<location>/`
+
+https://rangesat.nkn.uidaho.edu/api/geojson/Zumwalt/
+
+Provides data for a particular location.
+
+**URL Parameters**
+<dl>
+  <dt>location</dt>
+  <dd>Case-sensitive name of the location</dd>
+</dl>
+
+**Returns**
+<dl>
+  <dt>GeoJSON in Geographic Coordinate System EPSG:4326</dt>
+</dl>
+
+### `geojson/<location>/<ranch>`
+
+https://rangesat.nkn.uidaho.edu/api/geojson/Zumwalt/TNC
+
+Provides data for a particular location.
+
+**URL Parameters**
+<dl>
+  <dt>location</dt>
+  <dd>Case-sensitive name of the location</dd>
+
+  <dt>ranch</dt>
+  <dd>Non-case-sensitive name of the ranch, replace spaces with _</dd>
+</dl>
+
+**Returns**
+<dl>
+  <dt>GeoJSON in Geographic Coordinate System EPSG:4326</dt>
+</dl>
+
+### `geojson/<location>/<ranch>/<pasture>`
+
+https://rangesat.nkn.uidaho.edu/api/geojson/Zumwalt/TNC/Big_East
+
+Provides data for a particular location.
+
+**URL Parameters**
+<dl>
+  <dt>location</dt>
+  <dd>Case-sensitive name of the location</dd>
+
+  <dt>ranch</dt>
+  <dd>Non-case-sensitive name of the ranch, replace spaces with _</dd>
+
+  <dt>pasture</dt>
+  <dd>Non-case-sensitive name of the pasture, replace spaces with _</dd>
+</dl>
+
+**Returns**
+<dl>
+  <dt>GeoJSON in Geographic Coordinate System EPSG:4326</dt>
+</dl>
 ## scenemeta
 
 ## raster

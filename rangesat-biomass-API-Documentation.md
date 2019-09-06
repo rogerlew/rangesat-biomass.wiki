@@ -141,6 +141,7 @@ Provides data for a particular location.
 </dl>
 
 **Returns**
+
 GeoJSON in Geographic Coordinate System EPSG:4326
 
 ### `geojson/<location>/<ranch>`
@@ -159,6 +160,7 @@ Provides data for a particular location.
 </dl>
 
 **Returns**
+
 GeoJSON in Geographic Coordinate System EPSG:4326
 
 ### `geojson/<location>/<ranch>/<pasture>`
@@ -180,6 +182,7 @@ Provides data for a particular location.
 </dl>
 
 **Returns**
+
 GeoJSON in Geographic Coordinate System EPSG:4326
 
 ## scenemeta
@@ -200,6 +203,7 @@ Provides data for a particular location.
 </dl>
 
 **Returns**
+
 List of product_ids associated with the location
 
 
@@ -216,6 +220,7 @@ Obtain the chronologically most recent scene
 </dl>
 
 **Returns**
+
 product_id of most recent scene
 
 
@@ -242,6 +247,7 @@ Filter scenes within the range of a specified year.
 </dl>
 
 **Returns**
+
 product_ids of scenes in the year specified by year between the dates specified by start_date and end_date
 
 
@@ -272,9 +278,58 @@ Filter scenes within the range of a specified year.
 </dl>
 
 **Returns**
+
 product_ids of scenes between start_year and end_year between the dates specified by start_date and end_date for each year.
 
+### `scenemeta/<location>/<product_id>`
+
+https://rangesat.nkn.uidaho.edu/api/scenemeta/Zumwalt/LE07_L1TP_043028_20090422_20160917_01_T1
+
+Returns meta data for the Landsat scene
+
+**URL Parameters**
+<dl>
+  <dt>location</dt>
+  <dd>Case-sensitive name of the location</dd>
+  <dt>product_id</dt>
+  <dd>product_id for the Landsat Scene</dd>
+</dl>
+
+**Returns**
+<dl>
+  <dt>acquisition_date</dt>
+  <dd>Date the satellite captured the area</dd>
+  <dt>bounds</dt>
+  <dd>UTM bounding box ordered as left, top, right, bottom</dd>
+  <dt>product_id</dt>
+  <dd>The product id of the scene</dd>
+  <dt>satellite</dt>
+  <dd>Landsat satellite number</dd>
+  <dt>wrs</dt>
+  <dd>The row and path of the scene</dd>
+</dl>
+
 ## raster
+
+### `raster/<location>/<product_id>/<product>`
+
+https://rangesat.nkn.uidaho.edu/api/raster/Zumwalt/LE07_L1TP_043028_20090422_20160917_01_T1/biomass
+
+Returns meta data for the Landsat scene
+
+**URL Parameters**
+<dl>
+  <dt>location</dt>
+  <dd>Case-sensitive name of the location</dd>
+  <dt>product_id</dt>
+  <dd>product_id for the Landsat Scene</dd>
+  <dt>product</dt>
+  <dd>The requested layer {ndvi, nbr, nbr2, biomass, fall_vi, summer_vi}</dd>
+</dl>
+
+**Returns**
+
+GeoTiff of the requested product in EPSG:4326
 
 ## pasturestats
 

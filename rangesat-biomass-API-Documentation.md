@@ -331,7 +331,45 @@ Returns meta data for the Landsat scene
 
 GeoTiff of the requested product in EPSG:4326
 
+
 ## pasturestats
+
+### `pasturestats/<location>`
+
+https://rangesat.nkn.uidaho.edu/api/pasturestats/Zumwalt/
+
+Returns pasture statistics for all the ranches and pastures in the location for all the available scenes.
+__**Warning**: This could be a substantial amount of data (e.g. > 20 MB).__
+**URL Parameters**
+<dl>
+  <dt>location</dt>
+  <dd>Case-sensitive name of the location</dd>
+</dl>
+
+**Returns**
+
+A list of records is returned. Each record contains the following attributes
+
+<dl>
+  <dt>acquisition_date</dt>
+  <dd>Date the satellite captured the area</dd>
+  <dt>aerosol_px</dt>
+  <dd>The number of pixels with aerosol coverage (clouds)</dd>
+  <dt>biomass_10pct_gpm</dt>
+  <dd>10th percentile grams per meter for the distribution of pixels within the pasture</dd>
+  <dt>biomass_75pct_gpm</dt>
+  <dd>75th percentile grams per meter for the distribution of pixels within the pasture</dd>
+  <dt>biomass_90pct_gpm</dt>
+  <dd>90th percentile grams per meter for the distribution of pixels within the pasture</dd>
+  <dt>biomass_mean_gpm</dt>
+  <dd>Mean grams per meter across pixels within the pasture</dd>
+  <dt>biomass_sd_gpm</dt>
+  <dd>Standard deviation grams per meter across pixels within the pasture</dd>
+  <dt>satellite</dt>
+  <dd>Landsat satellite number</dd>
+  <dt>wrs</dt>
+  <dd>The row and path of the scene</dd>
+</dl>
 
 ## gridmet
 

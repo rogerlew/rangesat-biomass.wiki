@@ -236,7 +236,7 @@ Filter scenes within the range of a specified year.
   <dd>Case-sensitive name of the location</dd>
 </dl>
 
-**Get Parameters**
+**GET Parameters**
 <dl>
   <dt>year</dt>
   <dd>Gregorian year (e.g. 2001)</dd>
@@ -265,7 +265,7 @@ Filter scenes within the range of a specified year.
   <dd>Case-sensitive name of the location</dd>
 </dl>
 
-**Get Parameters**
+**GET Parameters**
 <dl>
   <dt>start_year</dt>
   <dd>Gregorian year (e.g. 2001)</dd>
@@ -333,6 +333,8 @@ GeoTiff of the requested product in EPSG:4326
 
 
 ## pasturestats
+
+The biomass model calculates biomass estimates for each pasture for every scene. These routes provide querying of these pasture level statistics.
 
 ### `pasturestats/<location>`
 
@@ -429,7 +431,7 @@ https://rangesat.nkn.uidaho.edu/api/pasturestats/intra-year/Zumwalt/?year=2017&s
   <dd>Case-sensitive name of the location</dd>
 </dl>
 
-**Get Parameters**
+**GET Parameters**
 <dl>
   <dt>ranch (optional)</dt>
   <dd>select a pastures by ranch</dd>
@@ -463,7 +465,7 @@ https://rangesat.nkn.uidaho.edu/api/pasturestats/inter-year/Zumwalt/?start_year=
   <dd>Case-sensitive name of the location</dd>
 </dl>
 
-**Get Parameters**
+**GET Parameters**
 <dl>
   <dt>ranch (optional)</dt>
   <dd>select a pastures by ranch</dd>
@@ -499,7 +501,7 @@ https://rangesat.nkn.uidaho.edu/api/pasturestats/multi-year/Zumwalt/?start_year=
   <dd>Case-sensitive name of the location</dd>
 </dl>
 
-**Get Parameters**
+**GET Parameters**
 <dl>
   <dt>ranch (optional)</dt>
   <dd>select a pastures by ranch</dd>
@@ -525,6 +527,291 @@ A list of records is returned. The records are described in `/pasturestats/<loca
 
 ## gridmet
 
+GRIDMET has daily meteorological data from 1979 to present. The GRIDMET products are preprocessed to provide quick access to daily time series on a yearly basis by pasture.
 
+
+### `/gridmet/single-year/<location>/<ranch>/<pasture>?year=<year:optional>`
+
+Returns daily time series of gridmet variables for a single calendar year
+
+https://rangesat.nkn.uidaho.edu/api/gridmet/single-year/Zumwalt/TNC/Big_East
+
+**URL Parameters**
+<dl>
+  <dt>location</dt>
+  <dd>Case-sensitive name of the location</dd>
+
+  <dt>ranch</dt>
+  <dd>Ranch name</dd>
+
+  <dt>pasture</dt>
+  <dd>Pasture name</dd>
+</dl>
+
+**GET Parameters**
+<dl>
+  <dt>year (optional)</dt>
+  <dd>Gregorian year (e.g. 2001), defaults to current year</dd>
+</dl>
+
+**Returns**
+
+A JSON object the following variables is returned:
+
+<dl>
+  <dt>bi</dt>
+  <dd>Burn Index</dd>
+
+  <dt>dates</dt>
+  <dd>formated as 'Year-Month-Day'</dd>
+
+  <dt>pdsi</dt>
+  <dd>Palmar's Drought Severity Index</dd>
+
+  <dt>pet</dt>
+  <dd>Potential Evapotranspiration</dd>
+
+  <dt>pr</dt>
+  <dd>Precipitation</dd>
+
+  <dt>srad</dt>
+  <dd>Surface Downwelling Shortwave Flux in Air</dd>
+
+  <dt>tmmn</dt>
+  <dd>Air Temperature Minimum</dd>
+
+  <dt>tmmx</dt>
+  <dd>Air Temperature Maximum</dd>
+</dl>
+
+
+### `/gridmet/multi-year/<location>/<ranch>/<pasture>?start_year=<start_year:optional>&end_year=<end_year:optional>`
+
+Returns daily time series of gridmet variables from start_year and end_year (inclusive)
+
+https://rangesat.nkn.uidaho.edu/api/gridmet/multi-year/Zumwalt/TNC/Big_East
+
+**URL Parameters**
+<dl>
+  <dt>location</dt>
+  <dd>Case-sensitive name of the location</dd>
+
+  <dt>ranch</dt>
+  <dd>Ranch name</dd>
+
+  <dt>pasture</dt>
+  <dd>Pasture name</dd>
+</dl>
+
+**GET Parameters**
+<dl>
+  <dt>start_year (optional)</dt>
+  <dd>Gregorian year (e.g. 2001), defaults to 1979</dd>
+  <dt>end_year (optional)</dt>
+  <dd>Gregorian year (e.g. 2001), defaults to current year</dd>
+</dl>
+
+**Returns**
+
+A JSON object with year keys and objects containing GRIDMET daily time series is returned. Each year contains the object previously described in the gridmet/single-year route.
+
+
+### `/gridmet/multi-year/<location>/<ranch>/<pasture>?start_year=<start_year:optional>&end_year=<end_year:optional>`
+
+Calculates and returns the annual progression (mean, 90% confidence interval, standard deviation) from start_yar to end_year 
+
+https://rangesat.nkn.uidaho.edu/api/gridmet/multi-year/Zumwalt/TNC/Big_East
+
+**URL Parameters**
+<dl>
+  <dt>location</dt>
+  <dd>Case-sensitive name of the location</dd>
+
+  <dt>ranch</dt>
+  <dd>Ranch name</dd>
+
+  <dt>pasture</dt>
+  <dd>Pasture name</dd>
+</dl>
+
+**GET Parameters**
+<dl>
+  <dt>start_year (optional)</dt>
+  <dd>Gregorian year (e.g. 2001), defaults to 1979</dd>
+  <dt>end_year (optional)</dt>
+  <dd>Gregorian year (e.g. 2001), defaults to current year</dd>
+</dl>
+
+**Returns**
+
+A JSON object the following variables is returned:
+
+* bi_mean
+* bi_ci90
+* bi_std
+* pdsi_mean
+* pdsi_ci90
+* pdsi_std
+* pet_mean
+* pet_ci90
+* pet_std
+* pr_mean
+* pr_ci90
+* pr_std
+* srad_mean
+* srad_ci90
+* srad_std
+* tmmn_mean
+* tmmn_ci90
+* tmmn_std
+* tmmx_mean
+* tmmx_ci90
+* tmmx_std
 
 ## histogram
+
+The histogram routes are intended to provide information regarding the distribution of the spatial variability within a pasture for a particular Landsat scene or aggregated over several scenes (e.g. spring months for a single year, spring months for a set of years.
+
+### `histogram/single-scene/<location>/<ranch>/<pasture>`
+
+https://rangesat.nkn.uidaho.edu/api/histogram/single-scene/Zumwalt/TNC/Big_East
+
+**URL Parameters**
+<dl>
+  <dt>location</dt>
+  <dd>Case-sensitive name of the location</dd>
+
+  <dt>ranch</dt>
+  <dd>Ranch name</dd>
+
+  <dt>pasture</dt>
+  <dd>Pasture name</dd>
+</dl>
+
+**GET Parameters**
+<dl>
+  <dt>product_id (optional)</dt>
+  <dd>product_id for the Landsat Scene, defaults to latest scene</dd>
+  <dt>product (optional)</dt>
+  <dd>The requested layer {ndvi, nbr, nbr2, biomass (default, fall_vi, summer_vi}</dd>
+</dl>
+
+**Returns**
+<dl>
+  <dt>bins</dt>
+  <dd>array of histogram bins</dd>
+
+  <dt>counts</dt>
+  <dd>array of counts</dd>
+
+  <dt>product</dt>
+  <dd>Name of product</dd>
+
+  <dt>product_id</dt>
+  <dd>product_id of Landsat scene</dd>
+</dl>
+
+### `histogram/intra-year/<location>/<ranch>/<pasture>`
+
+https://rangesat.nkn.uidaho.edu/api/histogram/intra-year/Zumwalt/TNC/Big_East?year=2017&start_date=5-1&end_date=8-31
+
+**URL Parameters**
+<dl>
+  <dt>location</dt>
+  <dd>Case-sensitive name of the location</dd>
+
+  <dt>ranch</dt>
+  <dd>Ranch name</dd>
+
+  <dt>pasture</dt>
+  <dd>Pasture name</dd>
+</dl>
+
+**GET Parameters**
+<dl>
+  <dt>year</dt>
+  <dd>Gregorian year (e.g. 2001)</dd>
+
+  <dt>start_date</dt>
+  <dd>Formatted as 'month-day'</dd>
+
+  <dt>end_date</dt>
+  <dd>Formatted as 'month-day'</dd>
+
+  <dt>product_id (optional)</dt>
+  <dd>product_id for the Landsat Scene, defaults to latest scene</dd>
+
+  <dt>product (optional)</dt>
+  <dd>The requested layer {ndvi, nbr, nbr2, biomass (default, fall_vi, summer_vi}</dd>
+</dl>
+
+**Returns**
+<dl>
+  <dt>bins</dt>
+  <dd>array of histogram bins</dd>
+
+  <dt>counts</dt>
+  <dd>array of counts</dd>
+
+  <dt>product</dt>
+  <dd>Name of product</dd>
+
+  <dt>product_id</dt>
+  <dd>product_id of Landsat scene</dd>
+</dl>
+
+
+### `histogram/inter-year/<location>/<ranch>/<pasture>`
+
+https://rangesat.nkn.uidaho.edu/api/histogram/inter-year/Zumwalt/TNC/Big_East?start_year=2016&end_year=2018&start_date=5-1&end_date=8-31
+
+**URL Parameters**
+<dl>
+  <dt>location</dt>
+  <dd>Case-sensitive name of the location</dd>
+
+  <dt>ranch</dt>
+  <dd>Ranch name</dd>
+
+  <dt>pasture</dt>
+  <dd>Pasture name</dd>
+</dl>
+
+**GET Parameters**
+<dl>
+  <dt>start_year</dt>
+  <dd>Gregorian year (e.g. 2001)</dd>
+
+  <dt>end_year</dt>
+  <dd>Gregorian year (e.g. 2001)</dd>
+
+  <dt>start_date</dt>
+  <dd>Formatted as 'month-day'</dd>
+
+  <dt>end_date</dt>
+  <dd>Formatted as 'month-day'</dd>
+
+  <dt>product_id (optional)</dt>
+  <dd>product_id for the Landsat Scene, defaults to latest scene</dd>
+
+  <dt>product (optional)</dt>
+  <dd>The requested layer {ndvi, nbr, nbr2, biomass (default, fall_vi, summer_vi}</dd>
+</dl>
+
+**Returns**
+<dl>
+  <dt>bins</dt>
+  <dd>array of histogram bins</dd>
+
+  <dt>counts</dt>
+  <dd>array of counts</dd>
+
+  <dt>product</dt>
+  <dd>Name of product</dd>
+
+  <dt>product_id</dt>
+  <dd>product_id of Landsat scene</dd>
+</dl>
+
+
+

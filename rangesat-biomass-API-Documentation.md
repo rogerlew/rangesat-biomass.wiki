@@ -421,7 +421,7 @@ A list of records is returned. Each record contains the following attributes:
   <dd>Number of water pixels in the pasture</dd>
 </dl>
 
-### `/pasturestats/intra-year/<location>/?ranch=<ranch:optional>&pasture=<pasture:optional>&year=<year>&start_date=<start_date>-1&end_date=<end_date>`
+### `/pasturestats/intra-year/<location>/?ranch=<ranch:optional>&pasture=<pasture:optional>&year=<year>&start_date=<start_date>&end_date=<end_date>`
 
 https://rangesat.nkn.uidaho.edu/api/pasturestats/intra-year/Zumwalt/?year=2017&start_date=4-1&end_date=7-31
 
@@ -453,7 +453,7 @@ https://rangesat.nkn.uidaho.edu/api/pasturestats/intra-year/Zumwalt/?year=2017&s
 A list of records is returned. The records are described in `/pasturestats/<location>/`
 
 
-### `/pasturestats/inter-year/<location>/?ranch=<ranch:optional>&pasture=<pasture:optional>&start_year=<start_year>&end_year=<end_year>&start_date=<start_date>-1&end_date=<end_date>`
+### `/pasturestats/inter-year/<location>/?ranch=<ranch:optional>&pasture=<pasture:optional>&start_year=<start_year>&end_year=<end_year>&start_date=<start_date>&end_date=<end_date>`
 
 Applies the aggregation across scenes across multiple years.
 
@@ -489,7 +489,7 @@ https://rangesat.nkn.uidaho.edu/api/pasturestats/inter-year/Zumwalt/?start_year=
 A list of records is returned. The records are described in `/pasturestats/<location>/`
 
 
-### `/pasturestats/multi-year/<location>/?ranch=<ranch:optional>&pasture=<pasture:optional>&start_year=<start_year>&end_year=<end_year>&start_date=<start_date>-1&end_date=<end_date>`
+### `/pasturestats/multi-year/<location>/?ranch=<ranch:optional>&pasture=<pasture:optional>&start_year=<start_year>&end_year=<end_year>&start_date=<start_date>&end_date=<end_date>`
 
 Applies the aggregation for every year between start_year and end_year.
 

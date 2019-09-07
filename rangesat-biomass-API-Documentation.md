@@ -10,7 +10,7 @@ The rangesat-biomass API provides a backend for querying:
 
 
 
-## location routes
+## location
 
 The API has a spatial hierarchy for site locations (e.g. The Zumwalt Prairie), ranches (e.g. The Nature Conservancy), and pastures. Locations are comprised of one or more ranches, ranches are comprised of one or more sites.
 

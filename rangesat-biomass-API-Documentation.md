@@ -453,6 +453,8 @@ A list of records is returned. The records are described in `/pasturestats/<loca
 
 ### `/pasturestats/inter-year/<location>/?ranch=<ranch:optional>&pasture=<pasture:optional>&start_year=<start_year>&end_year=<end_year>&start_date=<start_date>-1&end_date=<end_date>`
 
+Applies the aggregation across scenes across multiple years.
+
 https://rangesat.nkn.uidaho.edu/api/pasturestats/inter-year/Zumwalt/?start_year=2017&end_year&start_date=4-1&end_date=7-31
 
 **URL Parameters**
@@ -487,7 +489,9 @@ A list of records is returned. The records are described in `/pasturestats/<loca
 
 ### `/pasturestats/multi-year/<location>/?ranch=<ranch:optional>&pasture=<pasture:optional>&start_year=<start_year>&end_year=<end_year>&start_date=<start_date>-1&end_date=<end_date>`
 
-https://rangesat.nkn.uidaho.edu/api/pasturestats/inter-year/Zumwalt/?start_year=2017&end_year&start_date=4-1&end_date=7-31
+Applies the aggregation for every year between start_year and end_year.
+
+https://rangesat.nkn.uidaho.edu/api/pasturestats/multi-year/Zumwalt/?start_year=2017&end_year&start_date=4-1&end_date=7-31
 
 **URL Parameters**
 <dl>

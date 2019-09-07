@@ -346,31 +346,181 @@ __**Warning**: This could be a substantial amount of data (e.g. > 20 MB).__
   <dd>Case-sensitive name of the location</dd>
 </dl>
 
+
 **Returns**
 
-A list of records is returned. Each record contains the following attributes
+A list of records is returned. Each record contains the following attributes:
 
 <dl>
   <dt>acquisition_date</dt>
   <dd>Date the satellite captured the area</dd>
+
   <dt>aerosol_px</dt>
   <dd>The number of pixels with aerosol coverage (clouds)</dd>
+
   <dt>biomass_10pct_gpm</dt>
   <dd>10th percentile grams per meter for the distribution of pixels within the pasture</dd>
+
   <dt>biomass_75pct_gpm</dt>
   <dd>75th percentile grams per meter for the distribution of pixels within the pasture</dd>
+
   <dt>biomass_90pct_gpm</dt>
   <dd>90th percentile grams per meter for the distribution of pixels within the pasture</dd>
+
+  <dt>biomass_ci90_gpm</dt>
+  <dd>90% confidence interval for the mean estimate</dd>
+
   <dt>biomass_mean_gpm</dt>
   <dd>Mean grams per meter across pixels within the pasture</dd>
+
   <dt>biomass_sd_gpm</dt>
   <dd>Standard deviation grams per meter across pixels within the pasture</dd>
+
+  <dt>biomass_total_kg</dt>
+  <dd>Estimated biomass in kg within the pasture</dd>
+
+  <dt>coverage</dt>
+  <dd>Fraction of valid pixels within the pasture</dd>
+
+  <dt>fall_vi_mean_gpm</dt>
+  <dd>Fall model estimated biomass in kg within the pasture</dd>
+
+  <dt>fraction_summer</dt>
+  <dd>percentage of the scene where the summer model is used to calculate the biomass estimate</dd>
+
+  <dt>key</dt>
+  <dd>key from the shape file used to distinguish the pasture</dd>
+
+  <dt>pasture</dt>
+  <dd>Pasture name</dd>
+
+  <dt>product_id</dt>
+  <dd>product_id of the scene</dd>
+
+  <dt>ranch</dt>
+  <dd>Ranch name</dd>
+
   <dt>satellite</dt>
-  <dd>Landsat satellite number</dd>
-  <dt>wrs</dt>
-  <dd>The row and path of the scene</dd>
+  <dd>Landsat satellite (e.g. 5,7,8)</dd>
+
+  <dt>snow_px</dt>
+  <dd>Number of pixels where snow is present</dd>
+
+  <dt>summer_vi_mean_gpm</dt>
+  <dd>Summer model estimated biomass in kg within the pasture</dd>
+
+  <dt>total_px</dt>
+  <dd>total number of pixels within the pasture</dd>
+
+  <dt>valid_px</dt>
+  <dd>Valid number of pixels within the pasture</dd>
+
+  <dt>water_px</dt>
+  <dd>Number of water pixels in the pasture</dd>
 </dl>
 
+### `/pasturestats/intra-year/<location>/?ranch=<ranch:optional>&pasture=<pasture:optional>&year=<year>&start_date=<start_date>-1&end_date=<end_date>`
+
+https://rangesat.nkn.uidaho.edu/api/pasturestats/intra-year/Zumwalt/?year=2017&start_date=4-1&end_date=7-31
+
+**URL Parameters**
+<dl>
+  <dt>location</dt>
+  <dd>Case-sensitive name of the location</dd>
+</dl>
+
+**Get Parameters**
+<dl>
+  <dt>ranch (optional)</dt>
+  <dd>select a pastures by ranch</dd>
+  <dt>pasture (optional)</dt>
+  <dd>select a pastures by name</dd>
+  <dt>year</dt>
+  <dd>Gregorian year (e.g. 2001)</dd>
+  <dt>start_date</dt>
+  <dd>Formatted as 'month-day'</dd>
+  <dt>end_date</dt>
+  <dd>Formatted as 'month-day'</dd>
+  <dt>agg_func</dt>
+  <dd>Aggregator function to apply to the pasturestats for each pasture. Valid aggregators are:
+  'mean', 'median', 'sum', 'count', 'max', 'min', 'std'</dd>
+</dl>
+
+**Returns**
+
+A list of records is returned. The records are described in `/pasturestats/<location>/`
+
+
+### `/pasturestats/inter-year/<location>/?ranch=<ranch:optional>&pasture=<pasture:optional>&start_year=<start_year>&end_year=<end_year>&start_date=<start_date>-1&end_date=<end_date>`
+
+https://rangesat.nkn.uidaho.edu/api/pasturestats/inter-year/Zumwalt/?start_year=2017&end_year&start_date=4-1&end_date=7-31
+
+**URL Parameters**
+<dl>
+  <dt>location</dt>
+  <dd>Case-sensitive name of the location</dd>
+</dl>
+
+**Get Parameters**
+<dl>
+  <dt>ranch (optional)</dt>
+  <dd>select a pastures by ranch</dd>
+  <dt>pasture (optional)</dt>
+  <dd>select a pastures by name</dd>
+  <dt>start_year</dt>
+  <dd>Gregorian year (e.g. 2001)</dd>
+  <dt>end_year</dt>
+  <dd>Gregorian year (e.g. 2001)</dd>
+  <dt>start_date</dt>
+  <dd>Formatted as 'month-day'</dd>
+  <dt>end_date</dt>
+  <dd>Formatted as 'month-day'</dd>
+  <dt>agg_func</dt>
+  <dd>Aggregator function to apply to the pasturestats for each pasture. Valid aggregators are:
+  'mean', 'median', 'sum', 'count', 'max', 'min', 'std'</dd>
+</dl>
+
+**Returns**
+
+A list of records is returned. The records are described in `/pasturestats/<location>/`
+
+
+### `/pasturestats/multi-year/<location>/?ranch=<ranch:optional>&pasture=<pasture:optional>&start_year=<start_year>&end_year=<end_year>&start_date=<start_date>-1&end_date=<end_date>`
+
+https://rangesat.nkn.uidaho.edu/api/pasturestats/inter-year/Zumwalt/?start_year=2017&end_year&start_date=4-1&end_date=7-31
+
+**URL Parameters**
+<dl>
+  <dt>location</dt>
+  <dd>Case-sensitive name of the location</dd>
+</dl>
+
+**Get Parameters**
+<dl>
+  <dt>ranch (optional)</dt>
+  <dd>select a pastures by ranch</dd>
+  <dt>pasture (optional)</dt>
+  <dd>select a pastures by name</dd>
+  <dt>start_year</dt>
+  <dd>Gregorian year (e.g. 2001)</dd>
+  <dt>end_year</dt>
+  <dd>Gregorian year (e.g. 2001)</dd>
+  <dt>start_date</dt>
+  <dd>Formatted as 'month-day'</dd>
+  <dt>end_date</dt>
+  <dd>Formatted as 'month-day'</dd>
+  <dt>agg_func</dt>
+  <dd>Aggregator function to apply to the pasturestats for each pasture. Valid aggregators are:
+  'mean', 'median', 'sum', 'count', 'max', 'min', 'std'</dd>
+</dl>
+
+**Returns**
+
+A list of records is returned. The records are described in `/pasturestats/<location>/`
+
+
 ## gridmet
+
+
 
 ## histogram

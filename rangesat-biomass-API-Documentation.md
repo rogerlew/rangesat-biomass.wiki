@@ -457,7 +457,7 @@ A list of records is returned. The records are described in `/pasturestats/<loca
 
 Applies the aggregation across scenes across multiple years.
 
-https://rangesat.nkn.uidaho.edu/api/pasturestats/inter-year/Zumwalt/?start_year=2017&end_year&start_date=4-1&end_date=7-31
+https://rangesat.nkn.uidaho.edu/api/pasturestats/inter-year/Zumwalt/?start_year=2017&end_year=2019&start_date=4-1&end_date=7-31
 
 **URL Parameters**
 <dl>

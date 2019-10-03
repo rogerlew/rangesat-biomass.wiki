@@ -315,7 +315,7 @@ Returns meta data for the Landsat scene
 
 https://rangesat.nkn.uidaho.edu/api/raster/Zumwalt/LE07_L1TP_043028_20090422_20160917_01_T1/biomass
 
-https://rangesat.nkn.uidaho.edu/api/raster/Zumwalt/LE07_L1TP_043028_20090422_20160917_01_T1/biomass?ranches=['6_Ranch','Krebs']
+https://rangesat.nkn.uidaho.edu/api/raster/Zumwalt/LC08_L1TP_043028_20180728_20180813_01_T1/biomass/?ranches=[%276_Ranch%27,%27Krebs%27]
 
 Returns meta data for the Landsat scene
 
@@ -897,4 +897,3 @@ https://rangesat.nkn.uidaho.edu/api/histogram/inter-year/Zumwalt/TNC/Big_East?st
   <dt>product_id</dt>
   <dd>product_id of Landsat scene</dd>
 </dl>
-

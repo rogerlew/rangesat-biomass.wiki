@@ -311,7 +311,7 @@ Returns meta data for the Landsat scene
 
 ## raster
 
-### `raster/<location>/<product_id>/<product>`
+### `raster/<location>/<product_id>/<product>?ranches=<ranches:optional>`
 
 https://rangesat.nkn.uidaho.edu/api/raster/Zumwalt/LE07_L1TP_043028_20090422_20160917_01_T1/biomass
 
@@ -329,6 +329,11 @@ Returns meta data for the Landsat scene
   <dd>The requested layer {ndvi, nbr, nbr2, biomass, fall_vi, summer_vi}</dd>
 </dl>
 
+**GET Parameters**
+<dl>
+  <dt>ranches</dt>
+  <dd>list of ranches to mask the raster</dd>
+</dl>
 **Returns**
 
 GeoTiff of the requested product in EPSG:4326

@@ -390,6 +390,60 @@ A list of records is returned. Each record contains the following attributes:
   <dt>fraction_summer</dt>
   <dd>percentage of the scene where the summer model is used to calculate the biomass estimate</dd>
 
+  <dt>nbr_10pct_gpm</dt>
+  <dd>10th percentile nbr for the distribution of pixels within the pasture</dd>
+
+  <dt>nbr_75pct_gpm</dt>
+  <dd>75th percentile nbr for the distribution of pixels within the pasture</dd>
+
+  <dt>nbr_90pct_gpm</dt>
+  <dd>90th percentile nbr for the distribution of pixels within the pasture</dd>
+
+  <dt>nbr_ci90_gpm</dt>
+  <dd>90% confidence interval for the mean estimate</dd>
+
+  <dt>nbr_mean_gpm</dt>
+  <dd>Mean nbr across pixels within the pasture</dd>
+
+  <dt>nbr_sd_gpm</dt>
+  <dd>Standard deviation nbr across pixels within the pasture</dd>
+
+  <dt>nbr_10pct_gpm</dt>
+  <dd>10th percentile nbr for the distribution of pixels within the pasture</dd>
+
+  <dt>nbr_75pct_gpm</dt>
+  <dd>75th percentile nbr for the distribution of pixels within the pasture</dd>
+
+  <dt>nbr_90pct_gpm</dt>
+  <dd>90th percentile nbr for the distribution of pixels within the pasture</dd>
+
+  <dt>nbr_ci90_gpm</dt>
+  <dd>90% confidence interval for the mean estimate</dd>
+
+  <dt>nbr_mean_gpm</dt>
+  <dd>Mean nbr across pixels within the pasture</dd>
+
+  <dt>nbr_sd_gpm</dt>
+  <dd>Standard deviation nbr across pixels within the pasture</dd>
+
+  <dt>nbr2_10pct_gpm</dt>
+  <dd>10th percentile nbr2 for the distribution of pixels within the pasture</dd>
+
+  <dt>nbr2_75pct_gpm</dt>
+  <dd>75th percentile nbr2 for the distribution of pixels within the pasture</dd>
+
+  <dt>nbr2_90pct_gpm</dt>
+  <dd>90th percentile nbr2 for the distribution of pixels within the pasture</dd>
+
+  <dt>nbr2_ci90_gpm</dt>
+  <dd>90% confidence interval for the mean estimate</dd>
+
+  <dt>nbr2_mean_gpm</dt>
+  <dd>Mean nbr2 across pixels within the pasture</dd>
+
+  <dt>nbr2_sd_gpm</dt>
+  <dd>Standard deviation nbr2 across pixels within the pasture</dd>
+
   <dt>key</dt>
   <dd>key from the shape file used to distinguish the pasture</dd>
 
@@ -420,6 +474,35 @@ A list of records is returned. Each record contains the following attributes:
   <dt>water_px</dt>
   <dd>Number of water pixels in the pasture</dd>
 </dl>
+
+
+### `/pasturestats/single-year/<location>/?ranch=<ranch:optional>&pasture=<pasture:optional>&year=<year>&start_date=<start_date>&end_date=<end_date>`
+
+https://rangesat.nkn.uidaho.edu/api/pasturestats/single-year/Zumwalt/?year=2017&start_date=4-1&end_date=7-31
+
+**URL Parameters**
+<dl>
+  <dt>location</dt>
+  <dd>Case-sensitive name of the location</dd>
+</dl>
+
+**GET Parameters**
+<dl>
+  <dt>ranch (optional)</dt>
+  <dd>select a pastures by ranch</dd>
+  <dt>pasture (optional)</dt>
+  <dd>select a pastures by name</dd>
+  <dt>year</dt>
+  <dd>Gregorian year (e.g. 2001)</dd>
+  <dt>start_date</dt>
+  <dd>Formatted as 'month-day'</dd>
+  <dt>end_date</dt>
+  <dd>Formatted as 'month-day'</dd>
+</dl>
+
+**Returns**
+
+A list of records is returned. The records are described in `/pasturestats/<location>/`
 
 ### `/pasturestats/intra-year/<location>/?ranch=<ranch:optional>&pasture=<pasture:optional>&year=<year>&start_date=<start_date>&end_date=<end_date>`
 
@@ -812,5 +895,4 @@ https://rangesat.nkn.uidaho.edu/api/histogram/inter-year/Zumwalt/TNC/Big_East?st
   <dt>product_id</dt>
   <dd>product_id of Landsat scene</dd>
 </dl>
-
 

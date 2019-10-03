@@ -315,6 +315,8 @@ Returns meta data for the Landsat scene
 
 https://rangesat.nkn.uidaho.edu/api/raster/Zumwalt/LE07_L1TP_043028_20090422_20160917_01_T1/biomass
 
+https://rangesat.nkn.uidaho.edu/api/raster/Zumwalt/LE07_L1TP_043028_20090422_20160917_01_T1/biomass?ranches=['6_Ranch','Krebs']
+
 Returns meta data for the Landsat scene
 
 **URL Parameters**
@@ -502,7 +504,7 @@ https://rangesat.nkn.uidaho.edu/api/pasturestats/single-year/Zumwalt/?year=2017&
 
 **Returns**
 
-A list of records is returned. The records are described in `/pasturestats/<location>/`
+A list of records is returned in chronological order. The records are described in `/pasturestats/<location>/`
 
 ### `/pasturestats/intra-year/<location>/?ranch=<ranch:optional>&pasture=<pasture:optional>&year=<year>&start_date=<start_date>&end_date=<end_date>`
 
